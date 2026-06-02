@@ -1,0 +1,16 @@
+# Smart Meeting - 后端项目
+target/
+*.class
+*.jar
+*.war
+*.log
+hs_err_pid*.log
+.idea/
+*.iml
+.settings/
+.project
+.classpath
+.vscode/
+node_modules/
+.DS_Store
+Thumbs.db

@@ -1,0 +1,68 @@
+server:
+  port: 8088
+
+spring:
+  application:
+    name: smart-meeting-gateway
+  cloud:
+    nacos:
+      discovery:
+        server-addr: 127.0.0.1:8848
+        username: nacos
+        password: nacos
+    gateway:
+      routes:
+        # 认证服务
+        - id: auth-service
+          uri: lb://smart-meeting-auth
+          predicates:
+            - Path=/api/auth/**
+
+        # 资源服务
+        - id: resource-service
+          uri: lb://smart-meeting-resource
+          predicates:
+            - Path=/api/resource/**
+
+        # 会议预约服务
+        - id: booking-service
+          uri: lb://smart-meeting-booking
+          predicates:
+            - Path=/api/booking/**
+
+        # 通知服务
+        - id: notice-service
+          uri: lb://smart-meeting-notice
+          predicates:
+            - Path=/api/notice/**
+
+        # 报表服务
+        - id: report-service
+          uri: lb://smart-meeting-report
+          predicates:
+            - Path=/api/report/**
+
+        # 会议纪要服务
+        - id: minutes-service
+          uri: lb://smart-meeting-report
+          predicates:
+            - Path=/api/minutes/**
+
+      # 全局过滤器默认配置
+      default-filters:
+        - DedupeResponseHeader=Access-Control-Allow-Origin
+
+  # Redis配置
+  data:
+    redis:
+      host: 192.168.100.128
+      port: 6380
+      password: 123321
+      database: 0
+
+# 白名单路径 - 不需要认证的接口
+gateway:
+  whitelist:
+    - /api/auth/login
+    - /api/auth/register
+    - /api/auth/captcha
