@@ -1,0 +1,7 @@
+# Smart Meeting - 前端项目
+node_modules/
+dist/
+.vite/
+*.local
+.DS_Store
+Thumbs.db
