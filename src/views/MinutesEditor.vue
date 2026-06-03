@@ -148,7 +148,7 @@ async function handleAiGenerate() {
     aiSummary.value = res.data?.aiSummary || ''
     ElMessage.success('AI摘要已生成')
   } catch {
-    ElMessage.error('AI摘要生成失败')
+    // 错误已在拦截器中显示具体原因，这里不做重复提示
   } finally {
     aiLoading.value = false
   }
